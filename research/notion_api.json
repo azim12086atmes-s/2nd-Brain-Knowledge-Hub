@@ -1,0 +1,92 @@
+[
+  {
+    "url": "https://www.notion.com/integrations",
+    "name": "Integrations – Notion",
+    "snippet": "Make your Notion data observable and actionable · Get the context you need in one tool · Keep data from other tools in sync.",
+    "host_name": "www.notion.com",
+    "rank": 0,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/add-and-manage-connections-with-the-api",
+    "name": "Add & manage integrations",
+    "snippet": "With our API, you can connect other software to Notion, automate actions within your workspace, and access connections built by our partners.",
+    "host_name": "www.notion.com",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+    "name": "Notion API integrations – Notion Help Center",
+    "snippet": "With Notion's API, you'll be able to create custom internal integrations. Some of our partners may also require an internal integration token.",
+    "host_name": "www.notion.com",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/ko/integrations/siteseam",
+    "name": "SiteSeam API 통합 | Notion (노션)에 앱 연결하기",
+    "snippet": "1. Open the Integrations page in SiteSeam. In your SiteSeam dashboard, go to Settings → Integrations. This is where you manage all third-party connections.",
+    "host_name": "www.notion.com",
+    "rank": 3,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/integrations/note-api-connector",
+    "name": "API Connector Integrations | Connect Your Apps with Notion",
+    "snippet": "Note API Connector helps you to import and sync data from any API into Notion. No coding required. You can pull in live data from any app or online service.",
+    "host_name": "www.notion.com",
+    "rank": 4,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/integrations/all",
+    "name": "Integration Gallery",
+    "snippet": "Automatically. Connect Notion to your other apps and automate workflows—no code required. Automatically track your spending and balances in Notion. Send ...",
+    "host_name": "www.notion.com",
+    "rank": 5,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://albato.com/blog/publications/notion-automation-for-your-workspace-docs-and-projects",
+    "name": "How to Connect Notion with Albato: Notion Integrations Guide 2024",
+    "snippet": "Jul 1, 2024 — By integrating Notion with Albato, you can automate data transfer, enhance team collaboration, and connect Notion to other popular apps like ...",
+    "host_name": "albato.com",
+    "rank": 6,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.vip/insights/notion-explained-the-api-debut",
+    "name": "Notion Explained: The API Debut",
+    "snippet": "In this overview, I explore the fundamentals of the API and how to use it, demonstrated by a few simple examples.",
+    "host_name": "www.notion.vip",
+    "rank": 7,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://apix-drive.com/en/blog/other/notion-integration-api",
+    "name": "Notion Integration API",
+    "snippet": "Jan 18, 2025 — Access and manipulate databases within Notion. Create and manage pages programmatically. Integrate with third-party services and applications.",
+    "host_name": "apix-drive.com",
+    "rank": 8,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/guides/connect-tools-to-notion-api",
+    "name": "Connect your tools to Notion with the API",
+    "snippet": "The API allows developers to connect other software to Notion or automate workflows within Notion through integrations.",
+    "host_name": "www.notion.com",
+    "rank": 9,
+    "date": "",
+    "favicon": ""
+  }
+]

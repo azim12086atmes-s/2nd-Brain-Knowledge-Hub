@@ -1,0 +1,3 @@
+# Bun configuration for faster installs
+install = { frozen = true }
+telemetry = false

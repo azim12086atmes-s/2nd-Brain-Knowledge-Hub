@@ -1,0 +1,92 @@
+[
+  {
+    "url": "https://www.notion.com/help/navigate-with-the-sidebar",
+    "name": "Navigate with the sidebar",
+    "snippet": "Notion's left-hand sidebar makes it easy to structure all the content in your workspace. Here's everything you need to know on how to organize, rearrange, ...\nNotion's left-hand sidebar makes it easy to structure all the content in your workspace. Here's everything you need to know on how to organize, rearrange, and find your pages within the sidebar 🧭",
+    "host_name": "www.notion.com",
+    "rank": 0,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.reddit.com/r/Notion/comments/1hk0a5d/how_do_you_manage_your_notion_structure_sidebar",
+    "name": "How Do You Manage Your Notion Structure? Sidebar vs. Master View",
+    "snippet": "I’m curious to learn how others approach managing Notion’s structure, especially as teams grow and workflows evolve.\n\nUp until now, I’ve been ...",
+    "host_name": "www.reddit.com",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/intro-to-workspaces",
+    "name": "Intro to workspaces – Notion Help Center",
+    "snippet": "Navigate with the sidebar. Notion's sidebar makes it easy to structure all the content in your workspace. Here's everything you need to know on how to ...",
+    "host_name": "www.notion.com",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://medium.com/@quickmasum/ui-breakdown-of-notions-sidebar-2121364ec78d",
+    "name": "UI Breakdown of Notion's Sidebar",
+    "snippet": "Notion's sidebar layout is built around clear, consistent measurements. The main navigation section is 131px tall, giving just enough space for ...\nBreakdown of sidebar structure showing width, navigation height, and spacing before the Favorites section. Notion’s sidebar layout is built around clear, consistent measurements.",
+    "host_name": "medium.com",
+    "rank": 3,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/guides/structure-sidebar-focused-work-teamspaces",
+    "name": "Structure your sidebar for more focused work with teamspaces",
+    "snippet": "Arrange your sidebar to prioritize pages you use most. Speed up your navigation in Notion by customizing your sidebar. Keep pages you visit frequently in ...",
+    "host_name": "www.notion.com",
+    "rank": 4,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/category/meet-your-workspace",
+    "name": "Workspace & sidebar – Notion Help Center",
+    "snippet": "Navigate with the sidebar. Notion's sidebar makes it easy to structure all the content in your workspace. Here's everything you need to know on how to ...",
+    "host_name": "www.notion.com",
+    "rank": 5,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://thenotionbase.com/how-to-use-sidebar-sections-in-notion",
+    "name": "How to Use Sidebar Sections in Notion for Better Organization",
+    "snippet": "Notion ’s sidebar is the central hub for navigating your workspace efficiently. Understanding how to use sidebar sections in Notion helps you organize your pages, access shared content, and improve workflow navigation. The sidebar dynamically adjusts based on your workspace structure, making it a crucial tool for keeping track of both personal and team-based content.",
+    "host_name": "thenotionbase.com",
+    "rank": 6,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=tIEComb0284",
+    "name": "How to Build a Navigation Sidebar on a Notion Page (2025 Step",
+    "snippet": "Learn how to build a navigation sidebar on a Notion page for quick access to your content! In this 2025 step-by-step beginner tutorial, I’ll show you how to use columns, links, synced blocks ...",
+    "host_name": "www.youtube.com",
+    "rank": 7,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://carlosrayala.com/how-to-navigate-notion",
+    "name": "How to Navigate Notion — Carlos Ayala",
+    "snippet": "Notion has three visual areas or sections: The top left-hand sidebar: To access your pages and view recent updates quickly. The bottom left-hand sidebar: Where you can easily navigate, create, structure, and see all the Teamspaces, pages and databases available in your workspace. Here you can also access Notion’s Calendar, settings and templates.",
+    "host_name": "carlosrayala.com",
+    "rank": 8,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://jamesynotion.blogspot.com/2025/05/notion-sidebar-basics-streamline-your.html",
+    "name": "Notion Sidebar Basics: Streamline Your Workflow with Smarter",
+    "snippet": "The Notion sidebar is the central hub for navigating your workspace. It gives you a visual map of all your pages and helps you access everything quickly. Whether you're working alone or with a team, the sidebar is where organization starts. By default, the sidebar includes sections like Workspace, Private, and Shared (if you're part of a team).",
+    "host_name": "jamesynotion.blogspot.com",
+    "rank": 9,
+    "date": "",
+    "favicon": ""
+  }
+]

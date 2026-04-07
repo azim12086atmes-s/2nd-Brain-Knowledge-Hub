@@ -1,0 +1,92 @@
+[
+  {
+    "url": "https://www.notion.com/help/relations-and-rollups",
+    "name": "Relations & rollups – Notion Help Center",
+    "snippet": "Customize displayed properties for relations. When you set up a relation in your database, you can also choose to display certain properties of linked pages.",
+    "host_name": "www.notion.com",
+    "rank": 0,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/guides/using-relation-and-rollup-properties",
+    "name": "Using relation & rollup properties - Notion",
+    "snippet": "Relations allow you to connect pages from one database to another. Rollups allow you to pull specific properties from a database into another database. As an ...",
+    "host_name": "www.notion.com",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=CkyeOjemKNQ",
+    "name": "Relations and Rollups in Notion for Beginners! (Easy Guide)",
+    "snippet": "How to Use Relations and Rollups in Notion! Get your FREE Notion templates here: https://cartersurach.gumroad.com/ Hey there productive ...",
+    "host_name": "www.youtube.com",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/guides/write-formulas-that-extend-capabilities-of-databases",
+    "name": "How to write Notion formulas that extend the capabilities of your",
+    "snippet": "Learn how to write formulas in Notion databases to extract useful data, run calculations, and more. This guide covers formula terminology, how to write a ...",
+    "host_name": "www.notion.com",
+    "rank": 3,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.vip/insights/notion-explained-relations-rollups",
+    "name": "Notion Explained: Relations & Rollups",
+    "snippet": "The Relation property allows you to connect database items. When you create a Relation , you link it to a database. That allows you to choose items from that ...",
+    "host_name": "www.notion.vip",
+    "rank": 4,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://community.atlassian.com/forums/Confluence-Databases-discussions/Support-relations-rollups-formulas-as-Notion-does/td-p/3106172",
+    "name": "Support relations, rollups, formulas as Notion doe",
+    "snippet": "It hasn't the power Notion's databases have. Do you plan to support more data types, relations, roll-ups and formulas in the near feature? Best Thorsten.",
+    "host_name": "community.atlassian.com",
+    "rank": 5,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=CiZK6sfOasE",
+    "name": "Notion - Relations, Rollups, and Formulas - YouTube",
+    "snippet": "We continue our discussion on Notion and get into more advanced features related to Notion databases by getting into Relations, Rollups, ...",
+    "host_name": "www.youtube.com",
+    "rank": 6,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://medium.com/@davidthe7th/filtered-rollups-in-notion-this-is-as-close-as-we-get-4348e8a0eaa2",
+    "name": "Filtered Rollups in Notion: This is as close as we get. - Medium",
+    "snippet": "Filtered rolled columns can be created if the items and relations are added manually; Using Notion's Buttons feature, I can update and/or insert ...",
+    "host_name": "medium.com",
+    "rank": 7,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://community.make.com/t/notion-make-formula-roll-up-and-relation/13920",
+    "name": "Notion & Make : Formula, Roll Up and Relation - Questions",
+    "snippet": "In Make, instead of using the “Get a database” module, use the “Search Objects” module. This will output the values for each property of your Notion pages.",
+    "host_name": "community.make.com",
+    "rank": 8,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/id/help/guides/new-formulas-whats-changed",
+    "name": "How to use Notion's new and improved formulas with your existing",
+    "snippet": "You can now pinpoint the exact information you need in a related database, without having to first create a rollup to reference that property. Combined with ...",
+    "host_name": "www.notion.com",
+    "rank": 9,
+    "date": "",
+    "favicon": ""
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "name": "knowledge-hub-second-brain",
+  "version": "1.0.0",
+  "description": "A powerful knowledge management application with knowledge graph visualization - Your digital second brain for connected notes, ideas, and knowledge",
+  "type": "module",
+  "license": "MIT",
+  "author": "",
+  "bin": {
+    "knowledge-hub": "./bin/knowledge-hub.cjs",
+    "knowledge-hub-update": "./bin/update.cjs"
+  },
+  "files": [
+    "bin/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node bin/knowledge-hub.cjs",
+    "manager": "node bin/knowledge-hub.cjs manager",
+    "update": "node bin/update.cjs update",
+    "rollback": "node bin/update.cjs rollback"
+  },
+  "dependencies": {
+    "inquirer": "^9.2.12",
+    "chalk": "^5.3.0",
+    "ora": "^7.0.1",
+    "semver": "^7.5.4",
+    "fs-extra": "^11.2.0",
+    "tar": "^6.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/knowledge-hub-second-brain"
+  },
+  "homepage": "https://github.com/yourusername/knowledge-hub-second-brain#readme",
+  "bugs": {
+    "url": "https://github.com/yourusername/knowledge-hub-second-brain/issues"
+  },
+  "keywords": [
+    "second-brain",
+    "knowledge-management",
+    "knowledge-graph",
+    "notes",
+    "wiki",
+    "productivity",
+    "linked-notes",
+    "zettelkasten",
+    "block-editor",
+    "personal-knowledge-base"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "url": "https://www.notion.com/help/writing-and-editing-basics",
+    "name": "Intro to writing & editing – Notion Help Center",
+    "snippet": "Type ** on both sides of your text to bold. · Type * on both sides of your text to italicize. · Type ` on both sides of your text to ...",
+    "host_name": "www.notion.com",
+    "rank": 0,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.markdownguide.org/tools/notion",
+    "name": "Notion - Markdown Guide",
+    "snippet": "Notion's Markdown support is hit or miss. Copying and pasting Markdown-formatted text into Notion generally works the way you'd expect.",
+    "host_name": "www.markdownguide.org",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://thomasjfrank.com/a-guide-to-editing-and-formatting-text-in-notion-notion-fundamentals",
+    "name": "A Guide to Editing and Formatting Text in Notion - Thomas Frank",
+    "snippet": "Notion Markdown Commands...",
+    "host_name": "thomasjfrank.com",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=6bzdZyE3whE",
+    "name": "Notion Fundamentals - Master Notion's Text Editing Tools - YouTube",
+    "snippet": "Notion has a powerful Markdown editor for formatting your text - along with a few other tricks and keyboard shortcuts. Missing: support | Show results with: support",
+    "host_name": "www.youtube.com",
+    "rank": 3,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/keyboard-shortcuts",
+    "name": "Keyboard shortcuts – Notion Help Center",
+    "snippet": "Type ** on both sides of your text to bold. · Type * on both sides of your text to italicize. · Type ` on both sides of your text to create inline ...",
+    "host_name": "www.notion.com",
+    "rank": 4,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.goinsight.ai/blog/markdown-to-notion",
+    "name": "[2025] Using Markdown in Notion Without Losing Formatting",
+    "snippet": "1. Fully Supported. Notion fully supports the below Markdown features: Basic text formatting such as bold, italic, strikethrough, etc. Headings ...",
+    "host_name": "www.goinsight.ai",
+    "rank": 5,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=mi6NROaAcBA",
+    "name": "How To Write Markdown In Notion (Easiest Way) (2026 Guide)",
+    "snippet": "Learn how to use Markdown in Notion efficiently with this step-by-step tutorial! In this video, we cover everything you need to know to ...",
+    "host_name": "www.youtube.com",
+    "rank": 6,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/columns-headings-and-dividers",
+    "name": "Format your page – Notion Help Center",
+    "snippet": "Use Markdown and type # for H1, ## for H2, or ...",
+    "host_name": "www.notion.com",
+    "rank": 7,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.reddit.com/r/NotionDeutsch/comments/1ji9s4e/notiontipp_ungewollte_formatierung_durch/?tl=en",
+    "name": "Notion Tip: Avoid unwanted formatting from Markdown control",
+    "snippet": "Notion automatically formats text as you type when you enter certain special characters that follow the so-called Markdown markup language. Is it possible to type and preview in raw markdown? : r/Notion - Reddit Why are all standard Markdown formatting features available BUT ... More results from www.reddit.com",
+    "host_name": "www.reddit.com",
+    "rank": 8,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.rosemet.com/markdown-in-notion",
+    "name": "Markdown In Notion: 3 Steps To Boost Productivity Fast - ROSEMET",
+    "snippet": "Use Notion's Database and Linking Features. Markdown isn't just for formatting text; you can also use it to create markdown-formatted links ...",
+    "host_name": "www.rosemet.com",
+    "rank": 9,
+    "date": "",
+    "favicon": ""
+  }
+]

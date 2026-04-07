@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Knowledge Hub</string>
+    <string name="title_activity_main">Knowledge Hub</string>
+    <string name="package_name">com.knowledgehub.app</string>
+    <string name="custom_url_scheme">com.knowledgehub.app</string>
+</resources>

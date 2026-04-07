@@ -1,0 +1,92 @@
+[
+  {
+    "url": "https://www.notion.com/help/database-properties",
+    "name": "Database properties – Notion Help Center",
+    "snippet": "Database properties add all kinds of context to your database items, like due dates, task owners, relevant URLs, last edited timestamps, and more.",
+    "host_name": "www.notion.com",
+    "rank": 0,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://developers.notion.com/reference/page-property-values",
+    "name": "Page properties - Notion Docs",
+    "snippet": "Example rollup page property...",
+    "host_name": "developers.notion.com",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/guides/database-properties-help-organize-your-teams-information",
+    "name": "Database properties help organize your team's information - Notion",
+    "snippet": "Add context to the pages in your database with customizable properties. This helps you and your team organize information so that it's immediately actionable.",
+    "host_name": "www.notion.com",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://notionstate.com/properties-of-a-notion-database",
+    "name": "Properties of a Notion Database",
+    "snippet": "We have this list of properties in order to support the various data types that Notion understands how to work with.",
+    "host_name": "notionstate.com",
+    "rank": 3,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=ub_q2omACYk",
+    "name": "Every Notion Property Explained - YouTube",
+    "snippet": "... Notion Database View ... I even go through the more difficult properties such as Notion Relations, Notion Formulas and Notion Rollups. Missing: page types",
+    "host_name": "www.youtube.com",
+    "rank": 4,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://developers.notion.com/reference/property-object",
+    "name": "Data source properties - Notion Docs",
+    "snippet": "All data source objects include a child properties object. This properties object is composed of individual data source property objects.",
+    "host_name": "developers.notion.com",
+    "rank": 5,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://matthiasfrank.de/en/notion-properties-inside-page",
+    "name": "How To Show Notion Properties inside a Notion Page - Matthias Frank",
+    "snippet": "Learn how to display Notion Properties inside a page and two other tricks to build better workspaces. Free Notion Template included.",
+    "host_name": "matthiasfrank.de",
+    "rank": 6,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.notion.com/help/intro-to-databases",
+    "name": "Intro to databases – Notion Help Center",
+    "snippet": "Comments capture conversation between you and your ...",
+    "host_name": "www.notion.com",
+    "rank": 7,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=FgyUWOlfvZU",
+    "name": "Database Properties in Notion - YouTube",
+    "snippet": "Hi Everyone! Welcome to The Organized Notebook, we're here to share discoveries and learnings on organization. In this video, we wanted to ...",
+    "host_name": "www.youtube.com",
+    "rank": 8,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://developers.notion.com/reference/property-item-object",
+    "name": "Page property items - Notion Docs",
+    "snippet": "Overview. A property_item object describes the identifier, type, and value of a page property. It's returned from the Retrieve a page property item API.",
+    "host_name": "developers.notion.com",
+    "rank": 9,
+    "date": "",
+    "favicon": ""
+  }
+]

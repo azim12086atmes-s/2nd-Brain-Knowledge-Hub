@@ -1,0 +1,621 @@
+// This is your Prisma schema file for Notion Clone
+// Comprehensive schema for pages, blocks, databases, and collaboration
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// USER & WORKSPACE MODELS
+// ============================================
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  name          String?
+  avatar        String?
+  passwordHash  String
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  ownedWorkspaces Workspace[]         @relation("WorkspaceOwner")
+  workspaces    WorkspaceMember[]
+  pages         Page[]
+  comments      Comment[]
+  databaseEntries DatabaseEntry[]
+
+  @@map("users")
+}
+
+model Workspace {
+  id          String           @id @default(cuid())
+  name        String
+  icon        String?
+  description String?
+  ownerId     String
+  // Theme settings
+  theme       String           @default("system") // light, dark, system
+  primaryColor String          @default("#2563eb")
+  // Page Background settings (for main content area)
+  backgroundType String        @default("color") // color, gradient, pattern, image, svg, fresnel, animated, interactive
+  backgroundValue String?
+  // Sidebar Background settings (independent from page)
+  sidebarBackgroundType String  @default("color") // color, gradient, pattern, image, svg, frosted, transparent
+  sidebarBackgroundValue String?
+  sidebarBackgroundOpacity Float @default(0.95)
+  // Font settings
+  fontFamily  String           @default("inter")
+  fontSize    String           @default("medium") // small, medium, large
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  // Relations
+  owner       User             @relation(fields: [ownerId], references: [id], name: "WorkspaceOwner")
+  members     WorkspaceMember[]
+  pages       Page[]
+  tags        Tag[]
+  // NEW: Additional relations
+  customCategories CustomCategory[]
+  savedSubgraphs SavedSubgraph[]
+  triggerAnimations TriggerAnimation[]
+  customFonts CustomFont[]
+  customMedia CustomMedia[]
+  // Unified category system
+  categories Category[]
+
+  @@map("workspaces")
+}
+
+model WorkspaceMember {
+  id          String     @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        String     @default("member") // owner, admin, member, guest
+  joinedAt    DateTime   @default(now())
+
+  // Relations
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@map("workspace_members")
+}
+
+// ============================================
+// TAG MODEL
+// ============================================
+
+model Tag {
+  id          String     @id @default(cuid())
+  name        String
+  color       String     @default("#6b7280")
+  symbol      String?    // Optional symbol/icon for the tag
+  description String?    // Tag description
+  pageId      String?    @unique // Link to tag's dedicated page (one-to-one)
+  workspaceId String
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  // Relations
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tagPage     Page?      @relation(fields: [pageId], references: [id], onDelete: SetNull)
+  pageTags    PageTag[]
+  blockTags   BlockTag[]
+
+  @@unique([workspaceId, name])
+  @@index([pageId])
+  @@map("tags")
+}
+
+model PageTag {
+  pageId      String
+  tagId       String
+  createdAt   DateTime   @default(now())
+
+  // Relations
+  page        Page       @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  tag         Tag        @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([pageId, tagId])
+  @@map("page_tags")
+}
+
+model BlockTag {
+  blockId     String
+  tagId       String
+  createdAt   DateTime   @default(now())
+
+  // Relations
+  block       Block      @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  tag         Tag        @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([blockId, tagId])
+  @@map("block_tags")
+}
+
+// ============================================
+// PAGE MODELS
+// ============================================
+
+model Page {
+  id            String     @id @default(cuid())
+  title         String     @default("Untitled")
+  icon          String?    // Emoji or custom icon URL
+  coverImage    String?
+  parentId      String?
+  workspaceId   String
+  creatorId     String
+  type          String     @default("page") // page, folder, database, tag
+  isArchived    Boolean    @default(false)
+  isLocked      Boolean    @default(false)
+  isFavorite    Boolean    @default(false)
+  isPublished   Boolean    @default(false)
+  order         Int        @default(0)
+  // Page-specific theme override
+  theme         String?    // inherit, light, dark
+  // Page background (separate from cover image)
+  backgroundType String?  // color, gradient, pattern, image, svg, frosted, transparent
+  backgroundValue String?
+  backgroundOpacity Float  @default(1.0)
+  // Header background
+  headerBackground String? // transparent, color hex, or gradient
+  fontFamily    String?
+  // View configuration
+  defaultViewType String?  // card, tag, list, gallery, table, etc.
+  viewConfig    String?    @default("{}") // JSON config for default view
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  workspace     Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  creator       User       @relation(fields: [creatorId], references: [id])
+  parent        Page?      @relation("PageHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children      Page[]     @relation("PageHierarchy")
+  blocks        Block[]
+  databases     Database[]
+  comments      Comment[]
+  tags          PageTag[]
+  embeds        Embed[]
+  // NEW: Tag page relation (back-reference only)
+  tag           Tag?       @relation
+  // NEW: Page references
+  sourceReferences  PageReference[] @relation("PageReferences")
+  targetReferences  PageReference[] @relation("PageReferenced")
+  // NEW: Object references
+  objectReferences  ObjectReference[]
+  // NEW: Object groups
+  groups        ObjectGroup[]
+  // NEW: Unified category system
+  categoryPages CategoryPage[]
+
+  @@index([workspaceId])
+  @@index([parentId])
+  @@index([creatorId])
+  @@map("pages")
+}
+
+// ============================================
+// BLOCK MODELS
+// ============================================
+
+model Block {
+  id            String     @id @default(cuid())
+  pageId        String
+  type          String     // paragraph, heading1, heading2, heading3, bulletList, numberedList, todoList, toggle, code, quote, callout, divider, image, video, file, bookmark, embed, database, column, columnList, table, stickyNote, pageEmbed, dynamicChart, group
+  content       String     @default("") // JSON string for rich content
+  properties    String     @default("{}") // JSON string for block-specific properties
+  parentId      String?    // For nested blocks (columns, toggles)
+  order         Int        @default(0)
+  isDeleted     Boolean    @default(false)
+  // NEW: Sharing & Grouping
+  isSharedObject Boolean   @default(false)
+  forkedFromId  String?    // Original block ID if this is a fork
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  page          Page       @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  parent        Block?     @relation("BlockHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children      Block[]    @relation("BlockHierarchy")
+  comments      Comment[]
+  tags          BlockTag[]
+  // NEW: Object references (pages containing this object)
+  references    ObjectReference[]
+  // NEW: Group membership (one block can be in at most one group)
+  groupMember   GroupMember?
+
+  @@index([pageId])
+  @@index([parentId])
+  @@index([forkedFromId])
+  @@map("blocks")
+}
+
+// ============================================
+// EMBED MODEL
+// ============================================
+
+model Embed {
+  id            String     @id @default(cuid())
+  pageId        String
+  type          String     // url, youtube, twitter, instagram, figma, codepen, github, googleDocs, googleSheets, notion
+  url           String
+  title         String?
+  description   String?
+  thumbnail     String?
+  width         String?    @default("100%")
+  height        String?    @default("400px")
+  showBorder    Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  page          Page       @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@index([pageId])
+  @@map("embeds")
+}
+
+// ============================================
+// DATABASE MODELS
+// ============================================
+
+model Database {
+  id            String     @id @default(cuid())
+  pageId        String
+  name          String     @default("Untitled Database")
+  description   String?
+  properties    String     @default("[]") // JSON array of property definitions
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  page          Page       @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  views         DatabaseView[]
+  entries       DatabaseEntry[]
+
+  @@index([pageId])
+  @@map("databases")
+}
+
+model DatabaseView {
+  id            String     @id @default(cuid())
+  databaseId    String
+  name          String
+  type          String     // table, board, calendar, gallery, list, timeline
+  filters       String     @default("[]") // JSON array of filter conditions
+  sorts         String     @default("[]") // JSON array of sort conditions
+  groupBy       String?    // Property ID to group by
+  visibleProperties String @default("[]") // JSON array of visible property IDs
+  isDefault     Boolean    @default(false)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  database      Database   @relation(fields: [databaseId], references: [id], onDelete: Cascade)
+
+  @@index([databaseId])
+  @@map("database_views")
+}
+
+model DatabaseEntry {
+  id            String     @id @default(cuid())
+  databaseId    String
+  pageId        String?    // Each entry can be a page
+  title         String     @default("Untitled")
+  properties    String     @default("{}") // JSON object of property values
+  order         Int        @default(0)
+  createdById   String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  database      Database   @relation(fields: [databaseId], references: [id], onDelete: Cascade)
+  createdBy     User?      @relation(fields: [createdById], references: [id])
+
+  @@index([databaseId])
+  @@map("database_entries")
+}
+
+// ============================================
+// COMMENT MODEL
+// ============================================
+
+model Comment {
+  id            String     @id @default(cuid())
+  content       String
+  pageId        String
+  blockId       String?
+  userId        String
+  parentId      String?    // For threaded comments
+  isResolved    Boolean    @default(false)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  page          Page       @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  block         Block?     @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  user          User       @relation(fields: [userId], references: [id])
+  parent        Comment?   @relation("CommentThread", fields: [parentId], references: [id], onDelete: Cascade)
+  replies       Comment[]  @relation("CommentThread")
+
+  @@index([pageId])
+  @@index([blockId])
+  @@map("comments")
+}
+
+// ============================================
+// OBJECT REFERENCE MODEL (NEW)
+// ============================================
+
+model ObjectReference {
+  id            String     @id @default(cuid())
+  objectId      String     // The block being referenced
+  pageId        String     // Page containing the object
+  isForked      Boolean    @default(false)
+  forkedFromId  String?    // Original object ID if forked
+  createdAt     DateTime   @default(now())
+
+  // Relations
+  object        Block      @relation(fields: [objectId], references: [id], onDelete: Cascade)
+  page          Page       @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([objectId, pageId])
+  @@index([objectId])
+  @@index([pageId])
+  @@index([forkedFromId])
+  @@map("object_references")
+}
+
+// ============================================
+// OBJECT GROUP MODELS (NEW)
+// ============================================
+
+model ObjectGroup {
+  id            String     @id @default(cuid())
+  pageId        String
+  parentId      String?    // For nested groups
+  background    String?    // null = transparent/inherit
+  border        String?    // null = no border
+  padding       String?    // null = default
+  borderRadius  String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  page          Page       @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  parent        ObjectGroup? @relation("GroupHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children      ObjectGroup[] @relation("GroupHierarchy")
+  members       GroupMember[]
+
+  @@index([pageId])
+  @@index([parentId])
+  @@map("object_groups")
+}
+
+model GroupMember {
+  groupId       String
+  blockId       String   @unique  // One block can only be in one group
+  order         Int      @default(0)
+
+  // Relations
+  group         ObjectGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  block         Block      @relation(fields: [blockId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, blockId])
+  @@map("group_members")
+}
+
+// ============================================
+// PAGE REFERENCE MODEL (NEW)
+// ============================================
+
+model PageReference {
+  id            String     @id @default(cuid())
+  sourcePageId  String     // Page containing the reference
+  targetPageId  String     // Page being referenced
+  viewType      String     @default("card") // card, tag, list, gallery
+  position      Int        @default(0)
+  config        String     @default("{}") // JSON config for view
+  createdAt     DateTime   @default(now())
+
+  // Relations
+  sourcePage    Page       @relation("PageReferences", fields: [sourcePageId], references: [id], onDelete: Cascade)
+  targetPage    Page       @relation("PageReferenced", fields: [targetPageId], references: [id], onDelete: Cascade)
+
+  @@unique([sourcePageId, targetPageId])
+  @@index([sourcePageId])
+  @@index([targetPageId])
+  @@map("page_references")
+}
+
+// ============================================
+// CUSTOM CATEGORY MODEL - Knowledge Graph Categories
+// ============================================
+// DEPRECATED: Use Category model instead. This is kept for backward compatibility.
+
+model CustomCategory {
+  id              String     @id @default(cuid())
+  workspaceId     String
+  name            String
+  color           String     @default("#6366f1")
+  shape           String     @default("circle") // circle, square, triangle, diamond, pentagon
+  nodeIds         String     @default("[]") // JSON array of node IDs
+  includeConnected Boolean   @default(false)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  // Relations
+  workspace       Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId])
+  @@map("custom_categories")
+}
+
+// ============================================
+// UNIFIED CATEGORY MODEL - Shared by Page Tree and Knowledge Graph
+// ============================================
+// Built-in categories (pages, objects) are NOT stored here - computed from node type.
+// "tags" is stored with type="tag" - users can add pages to it.
+// Custom categories have type="custom" - fully user-managed.
+
+model Category {
+  id          String   @id @default(cuid())
+  workspaceId String
+  name        String
+  color       String   @default("#6366f1")
+  type        String   @default("custom") // "custom" or "tag"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  pages       CategoryPage[]
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId])
+  @@index([type])
+  @@map("categories")
+}
+
+// Junction table - pages can belong to multiple categories
+model CategoryPage {
+  categoryId  String
+  pageId      String
+  addedAt     DateTime @default(now())
+
+  // Relations
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  page        Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@id([categoryId, pageId])
+  @@index([categoryId])
+  @@index([pageId])
+  @@map("category_pages")
+}
+
+// ============================================
+// SAVED SUBGRAPH MODEL (NEW)
+// ============================================
+
+model SavedSubgraph {
+  id            String     @id @default(cuid())
+  workspaceId   String
+  name          String
+  color         String     @default("#3b82f6")
+  nodeIds       String     @default("[]") // JSON array of node IDs
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // Relations
+  workspace     Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId])
+  @@map("saved_subgraphs")
+}
+
+// ============================================
+// TRIGGER ANIMATION MODEL (NEW)
+// ============================================
+
+model TriggerAnimation {
+  id              String     @id @default(cuid())
+  workspaceId     String
+  triggerType     String     // hover, scroll, click, percentage, system
+  triggerConfig   String     @default("{}") // JSON config
+  targetType      String     // object, sidebar, pageBackground, chart, block
+  targetId        String?
+  animationType   String
+  animationConfig String     @default("{}") // JSON config
+  createdAt       DateTime   @default(now())
+
+  // Relations
+  workspace       Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+  @@index([triggerType])
+  @@index([targetType])
+  @@map("trigger_animations")
+}
+
+// ============================================
+// CUSTOM FONT MODEL (NEW)
+// ============================================
+
+model CustomFont {
+  id            String     @id @default(cuid())
+  workspaceId   String
+  name          String
+  family        String
+  url           String
+  weights       String     @default("[400]") // JSON array of weights
+  isShared      Boolean    @default(false)
+  createdBy     String
+  createdAt     DateTime   @default(now())
+
+  // Relations
+  workspace     Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, name])
+  @@index([workspaceId])
+  @@map("custom_fonts")
+}
+
+// ============================================
+// CUSTOM MEDIA MODEL (NEW)
+// ============================================
+
+model CustomMedia {
+  id            String     @id @default(cuid())
+  workspaceId   String?    // null = shared globally
+  name          String
+  type          String     // emoji, sticker, gif, svg, image, video
+  url           String
+  thumbnail     String?
+  isShared      Boolean    @default(false)
+  createdBy     String
+  createdAt     DateTime   @default(now())
+
+  // Relations
+  workspace     Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+  @@index([type])
+  @@map("custom_media")
+}
+
+// ============================================
+// GRAPH EDGE MODEL - Knowledge Graph Storage
+// ============================================
+// This is the persistent store for the knowledge graph.
+// Edges are created/updated/deleted via events from page/block changes.
+// External systems can query this directly via the Graph API.
+
+model GraphEdge {
+  id            String     @id @default(cuid())
+  workspaceId   String     // For multi-tenant isolation
+  sourcePageId  String     // Page containing the reference
+  targetPageId  String     // Page being referenced
+  sourceType    String     @default("embed") // embed, wiki-link, parent
+  // embed: pageEmbed block reference (uses pageId directly)
+  // wiki-link: [[pageId|text]] syntax in block content
+  // parent: parent-child hierarchy (parentId field)
+  sourceBlockId String?    // Block ID that contains the reference (null for parent edges)
+  displayText   String?    // Display text for wiki links
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@unique([workspaceId, sourcePageId, targetPageId, sourceType])
+  @@index([workspaceId])
+  @@index([sourcePageId])
+  @@index([targetPageId])
+  @@index([sourceType])
+  @@map("graph_edges")
+}
